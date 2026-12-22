@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZETICUZ — Sam Pangilinan · AI-First Full-Stack Engineer & 3D Web Developer</title>
+  <meta name="description" content="ZETICUZ (Sam Pangilinan) — AI-First Full-Stack Engineer in Cebu, Philippines building photorealistic 3D scroll-motion websites, HLS streaming PWAs, and production TypeScript & Rust platforms." />
+  <meta property="og:title" content="ZETICUZ — Sam Pangilinan · AI-First Full-Stack Engineer" />
+  <meta property="og:description" content="Photorealistic 3D web experiences, NEXUS streaming architectures, Zetica Creative Suite, and AI-first engineering from Cebu, Philippines." />
+  <meta property="og:image" content="assets/cebu-zeticuz-poster.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=12" />
+</head>
+<body>
+  <!-- Global Top Scroll Progress Hairline -->
+  <div class="top-progress" aria-hidden="true"><span id="topProgressFill"></span></div>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="nav" id="mainNav">
+    <a href="#" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>ZETICUZ</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#journey">Flight</a>
+      <a href="#engineering">Craft</a>
+      <a href="#cabin">Studio</a>
+      <a href="#routes">Portfolio</a>
+    </nav>
+    <button class="btn btn-dark" id="openReserve">Start a project</button>
+  </header>
+
+  <!-- Hero Section: Full-Bleed Live Looping 28s ZETICUZ Cebu Night Flight -->
+  <section class="hero" id="hero">
+    <div class="hero-media">
+      <video
+        id="heroVideo"
+        class="hero-img"
+        src="assets/flight-cebu-cclex.mp4?stream=zeticuzFastHero"
+        poster="assets/cebu-zeticuz-poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      ></video>
+      <div class="hero-scrim" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-inner" id="heroInner">
+      <p class="eyebrow hero-reveal" data-delay="0.06">AI-FIRST FULL-STACK ENGINEER · CEBU, PHILIPPINES</p>
+      <h1 class="hero-title">
+        <span class="line-mask"><span class="line-inner hero-reveal" data-delay="0.14">Built to fly,</span></span>
+        <span class="line-mask"><span class="line-inner hero-reveal accent-italic" data-delay="0.26">engineered beyond limits.</span></span>
+      </h1>
+      <p class="hero-sub hero-reveal" data-delay="0.38">
+        I’m Sam Pangilinan (ZETICUZ) — crafting photorealistic 3D web flagships, high-performance streaming platforms, and AI-first full-stack software from Cebu.
+      </p>
+      <div class="hero-actions hero-reveal" data-delay="0.48">
+        <button class="btn btn-light" id="openReserveHero">Start a project</button>
+        <a href="#journey" class="btn btn-ghost">Scroll to fly ↓</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue hero-reveal" data-delay="0.65" aria-hidden="true">
+      <span>SCROLL TO SCRUB ZETICUZ FLIGHT</span>
+      <div class="scroll-cue-line"></div>
+    </div>
+  </section>
+
+  <!-- Sticky Photorealistic Cinema Scroll-Scrub Journey (560vh · RAM-Blob Zero-B-Frame 28s Flight) -->
+  <section class="cinema-track" id="journey" aria-label="Scroll-driven ZETICUZ flight experience">
+    <div class="cinema-stage">
+      <canvas id="cinemaCanvas" aria-hidden="true"></canvas>
+      <img
+        id="videoPoster"
+        class="cinema-poster"
+        src="assets/cebu-zeticuz-poster.jpg"
+        alt=""
+        aria-hidden="true"
+        hidden
+      />
+      <video
+        id="cinemaVideo"
+        class="cinema-video"
+        src="assets/flight-cebu-cclex.mp4?stream=zeticuzFastJourney"
+        poster="assets/cebu-zeticuz-poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      ></video>
+
+      <!-- Live Style Switcher: Cebu CCLEX 28s vs Coast 1080p vs Cinema Plates -->
+      <div class="style-switcher" role="group" aria-label="Scroll motion visual style">
+        <span class="switcher-label">VISUAL MODE</span>
+        <button class="style-btn active" id="modeCebuBtn" data-mode="cebu" type="button">
+          <span class="mode-dot" aria-hidden="true"></span>
+          Cebu · CCLEX
+        </button>
+        <button class="style-btn" id="modeVideoBtn" data-mode="video" type="button">
+          Coast · 1080p
+        </button>
+        <button class="style-btn" id="modePlatesBtn" data-mode="plates" type="button">
+          Cinema Plates
+        </button>
+      </div>
+
+      <!-- Atmospheric Scrim for Crisp Typography Legibility -->
+      <div class="cinema-vignette" aria-hidden="true"></div>
+
+      <!-- Subtle Chapter Navigation Rail -->
+      <nav class="chapter-rail" aria-label="Flight chapters">
+        <button class="rail-btn" data-jump="0" aria-current="step">Ascent</button>
+        <button class="rail-btn" data-jump="1">Velocity</button>
+        <button class="rail-btn" data-jump="2">CCLEX</button>
+        <button class="rail-btn" data-jump="3">Horizon</button>
+      </nav>
+
+      <!-- Live Scroll-Scrubbed ZETICUZ Telemetry Strip -->
+      <div class="flight-hud" id="flightHud">
+        <div class="hud-metric">
+          <span class="hud-k">ALTITUDE</span>
+          <span class="hud-v" id="hudAlt">120 ft</span>
+        </div>
+        <div class="hud-metric">
+          <span class="hud-k">VELOCITY</span>
+          <span class="hud-v" id="hudSpeed">24 mph</span>
+        </div>
+        <div class="hud-metric">
+          <span class="hud-k">SECTOR</span>
+          <span class="hud-v" id="hudTilt">SM SEASIDE</span>
+        </div>
+        <div class="hud-metric">
+          <span class="hud-k">ENGINE</span>
+          <span class="hud-v" id="hudNoise">60 FPS</span>
+        </div>
+      </div>
+
+      <!-- Scroll-Driven Kinetic Story Chapters -->
+      <div class="cinema-chapters">
+        <article class="cinema-beat" data-beat="0">
+          <span class="beat-index">01 / 04 · SM SEASIDE LIFT-OFF</span>
+          <h2 class="beat-title">From Cebu skyline to <span class="accent-italic">global scale.</span></h2>
+          <p class="beat-body">Lifting off above SM Seaside City Cebu. Every ZETICUZ product starts with architectural clarity, crisp motion, and zero visual compromise.</p>
+        </article>
+
+        <article class="cinema-beat" data-beat="1">
+          <span class="beat-index">02 / 04 · SRP FULL-STACK VELOCITY</span>
+          <h2 class="beat-title">Real-time speed, <span class="accent-italic">built in TypeScript.</span></h2>
+          <p class="beat-body">React 19, Next.js 16, Node.js, Rust, and Bun streaming engines tuned for instant interaction, RAM-Blob 60fps scrubbing, and zero layout jank.</p>
+        </article>
+
+        <article class="cinema-beat" data-beat="2">
+          <span class="beat-index">03 / 04 · CCLEX LIGHT &amp; 3D CRAFT</span>
+          <h2 class="beat-title">Photorealistic motion. <span class="accent-italic">Zero toy templates.</span></h2>
+          <p class="beat-body">Blending Google Flow Veo 3.1 cinema, Blender 3D, WebGL, Lenis, and GSAP ScrollTrigger into bespoke interactive brand worlds that feel alive.</p>
+        </article>
+
+        <article class="cinema-beat" data-beat="3">
+          <span class="beat-index">04 / 04 · BEYOND THE HORIZON</span>
+          <h2 class="beat-title">Production-ready from <span class="accent-italic">frame one to deploy.</span></h2>
+          <p class="beat-body">53+ open-source repositories and live client platforms — from NEXUS HLS streaming PWAs and Zetica native apps to 3D GovTech &amp; author flagships.</p>
+        </article>
+      </div>
+
+      <!-- Vertical Scrub Meter -->
+      <div class="scrub-meter" aria-hidden="true">
+        <div class="scrub-meter-fill" id="scrubMeterFill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Engineering Craft & Verified GitHub Metrics -->
+  <section class="section section-light" id="engineering">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="kinetic-heading">AI-first engineering. <span class="accent-italic">Cinema-grade UI.</span></h2>
+        <p class="section-lead reveal-up">
+          Five years shipping production React, TypeScript, Node.js, Rust, and photorealistic 3D web platforms — architected to load instantly and move like film.
+        </p>
+      </div>
+
+      <div class="cinema-frame parallax-frame">
+        <img
+          src="assets/cebu-zeticuz-poster.jpg"
+          alt="ZETICUZ custom six-rotor electric aircraft flying over SM Seaside City Cebu and SRP highway toward the glowing CCLEX bridge at night"
+          class="parallax-media"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card reveal-card">
+          <div class="metric-num"><span class="count-up" data-target="5">5</span><small>+</small></div>
+          <div class="metric-label">Years Full-Stack Engineering</div>
+        </div>
+        <div class="metric-card reveal-card">
+          <div class="metric-num"><span class="count-up" data-target="53">53</span><small>+</small></div>
+          <div class="metric-label">Public GitHub Repositories</div>
+        </div>
+        <div class="metric-card reveal-card">
+          <div class="metric-num"><span class="count-up" data-target="14">14</span></div>
+          <div class="metric-label">Native Rust Apps in Zetica</div>
+        </div>
+        <div class="metric-card reveal-card">
+          <div class="metric-num"><span class="count-up" data-target="60">60</span><small>fps</small></div>
+          <div class="metric-label">Zero-B-Frame Scroll Motion</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Inside the ZETICUZ Studio -->
+  <section class="section section-atmosphere" id="cabin">
+    <div class="container split-grid">
+      <div class="split-copy">
+        <h2 class="kinetic-heading">Built by <span class="accent-italic">ZETICUZ.</span></h2>
+        <p class="section-lead reveal-up">
+          Every pixel, API route, and GPU frame is engineered end-to-end by Sam Pangilinan — combining strict full-stack discipline with bold, unforgettable interactive storytelling.
+        </p>
+        <div class="cabin-highlights">
+          <div class="highlight-row reveal-up">
+            <strong>Interactive 3D &amp; Scroll-Motion Flagships</strong>
+            <span>Lenis, GSAP ScrollTrigger, React Three Fiber, Blender 3D, and zero-B-frame Veo 3.1 / Google Flow cinema pipelines.</span>
+          </div>
+          <div class="highlight-row reveal-up">
+            <strong>Streaming &amp; Full-Stack Web Platforms</strong>
+            <span>React 19, Next.js 16, TypeScript, Tailwind CSS v4, Node.js, Bun, Supabase, and Dockerized multi-source HLS architectures.</span>
+          </div>
+          <div class="highlight-row reveal-up">
+            <strong>AI-First Workflows &amp; Native Systems</strong>
+            <span>Custom Antigravity skills, LeadMiner 2.0 discovery automation, and native Rust creative suites built to ship fast.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-frame parallax-frame">
+        <img
+          src="assets/zeticuz-cclex-flyover.jpg"
+          alt="ZETICUZ aircraft gliding directly over the illuminated CCLEX cable-stayed bridge in Cebu with drifting night clouds and moving traffic below"
+          class="parallax-media"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Interactive Flagship Portfolio Showcase (Live GitHub & Vercel Projects) -->
+  <section class="section section-light" id="routes">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">SELECTED PORTFOLIO · ZETICUZ.XYZ</p>
+        <h2 class="kinetic-heading">Shipped in production. <span class="accent-italic">Proven on the web.</span></h2>
+      </div>
+
+      <div class="route-card reveal-up">
+        <div class="route-tabs" role="tablist" aria-label="ZETICUZ featured projects">
+          <button class="route-tab active" data-route="nexus" role="tab" aria-selected="true">NEXUS 3.0</button>
+          <button class="route-tab" data-route="zetica" role="tab" aria-selected="false">Zetica Suite</button>
+          <button class="route-tab" data-route="matatag" role="tab" aria-selected="false">Matatag 3D GIS</button>
+          <button class="route-tab" data-route="elfarm" role="tab" aria-selected="false">El Farm &amp; POS</button>
+          <button class="route-tab" data-route="authors" role="tab" aria-selected="false">3D Author Flagships</button>
+          <button class="route-tab" data-route="dekaron" role="tab" aria-selected="false">Dekaron Stampede</button>
+        </div>
+
+        <div class="route-stats">
+          <div class="rs-box">
+            <span class="rs-label">CATEGORY</span>
+            <span class="rs-val accent" id="routeFlight">Streaming PWA</span>
+          </div>
+          <div class="rs-box">
+            <span class="rs-label">PRIMARY STACK</span>
+            <span class="rs-val" id="routeDrive">React 19 · TS · HLS</span>
+          </div>
+          <div class="rs-box">
+            <span class="rs-label">HIGHLIGHT</span>
+            <span class="rs-val" id="routeFreq">Multi-Source · Docker</span>
+          </div>
+          <div class="rs-box">
+            <span class="rs-label">LAUNCH LIVE</span>
+            <a class="rs-val rs-link" id="routeFare" href="https://nexus-test-ruby.vercel.app" target="_blank" rel="noopener noreferrer">Open App ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Scroll-Scrubbed Word-Illumination Philosophy Quote -->
+  <section class="quote-band" id="quoteSection">
+    <div class="container quote-wrap">
+      <blockquote class="scrub-quote" id="scrubQuote">
+        “Great software shouldn't just function—it should feel like lifting off above a glowing city at midnight, where engineering precision and cinema-grade craft move as one.”
+      </blockquote>
+      <cite class="quote-cite reveal-up">Sam Pangilinan (ZETICUZ) · AI-First Full-Stack Engineer · Cebu, Philippines</cite>
+    </div>
+  </section>
+
+  <!-- Section 6: Signature ZETICUZ Crimson-Twilight Gradient Footer -->
+  <footer class="sunset-footer" id="footer">
+    <div class="container footer-inner">
+      <h2 class="kinetic-heading footer-title">Ready to launch your <span class="accent-italic">next flagship?</span></h2>
+      <p class="footer-sub reveal-up">
+        Available worldwide for bespoke 3D scroll-motion websites, full-stack web apps, streaming platforms, and AI-first engineering.
+      </p>
+      <div class="footer-actions reveal-up">
+        <button class="btn btn-light btn-lg" id="openReserveFooter">Start a project</button>
+        <a href="https://www.zeticuz.xyz" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">Visit zeticuz.xyz ↗</a>
+      </div>
+
+      <div class="footer-links reveal-up">
+        <a href="https://github.com/ZETIC7Z" target="_blank" rel="noopener noreferrer">GitHub · @ZETIC7Z</a>
+        <a href="https://www.zeticuz.xyz" target="_blank" rel="noopener noreferrer">Portfolio · zeticuz.xyz</a>
+        <a href="https://www.youtube.com/@ZETICUZ" target="_blank" rel="noopener noreferrer">YouTube · @ZETICUZ</a>
+        <a href="mailto:samxerz12@gmail.com">samxerz12@gmail.com</a>
+      </div>
+
+      <div class="footer-meta">
+        <span>© 2026 ZETICUZ · Sam Pangilinan</span>
+        <span>Cebu, Philippines · Photorealistic 3D Scroll-Motion Architecture</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Start a Project Modal -->
+  <div class="modal-backdrop" id="reserveModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close modal">×</button>
+      <h3 id="modalTitle">Start a project with ZETICUZ</h3>
+      <p class="modal-sub">Tell Sam what you’re building — direct response from samxerz12@gmail.com.</p>
+      <form id="reserveForm">
+        <label>
+          Your name
+          <input type="text" id="inqName" required placeholder="Your name" />
+        </label>
+        <label>
+          Email address
+          <input type="email" id="inqEmail" required placeholder="you@company.com" />
+        </label>
+        <label>
+          Project type
+          <select id="inqType">
+            <option>3D Scroll-Motion Flagship Website</option>
+            <option>Full-Stack Web App / SaaS Platform</option>
+            <option>Streaming Platform / PWA</option>
+            <option>AI-First Workflow &amp; Automation</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-dark btn-full">Start a project</button>
+      </form>
+      <div class="modal-success" id="modalSuccess" hidden>
+        <div class="check-badge">✓</div>
+        <h4>Brief ready for ZETICUZ</h4>
+        <p>Your inquiry is staged — or email directly at <a href="mailto:samxerz12@gmail.com" style="color:var(--accent);font-weight:700;">samxerz12@gmail.com</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lenis Smooth Scroll + GSAP ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="app.js?v=20"></script>
+</body>
+</html>
