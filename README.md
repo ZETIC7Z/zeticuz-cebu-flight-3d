@@ -9,7 +9,8 @@
 ---
 
 ## 🌐 Live Preview
-- **Live Vercel Showcase:** *(Deploying — URL will be updated immediately upon build completion)*
+- **Live Vercel Showcase:** [https://zeticuz-cebu-flight-3d.vercel.app](https://zeticuz-cebu-flight-3d.vercel.app)
+- **GitHub Repository:** [https://github.com/ZETIC7Z/zeticuz-cebu-flight-3d](https://github.com/ZETIC7Z/zeticuz-cebu-flight-3d)
 - **Developer Portfolio:** [https://www.zeticuz.xyz/](https://www.zeticuz.xyz/)
 
 ---
