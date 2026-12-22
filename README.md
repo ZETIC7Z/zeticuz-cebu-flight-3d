@@ -29,7 +29,7 @@
 ## 🚀 Run Locally
 Requires [Bun](https://bun.sh) (serves HTTP `206 Partial Content` range requests & `HEAD` probing):
 ```bash
-bun server.js
+bun scripts/dev-server.js
 # Open http://localhost:3000
 ```
 
@@ -55,11 +55,12 @@ zeticuz-cebu-flight-3d/
 ├── colab/
 │   ├── veo3_flow_blender_pipeline.ipynb
 │   └── unlimited_opensource_video_ltx_wan.ipynb
+├── scripts/
+│   └── dev-server.js                # Local Bun HTTP 206 Range dev server
 ├── index.html                       # Semantic ZETICUZ showcase markup
 ├── styles.css                       # GPU-promoted daylight & crimson-twilight design system
 ├── app.js                           # RAM-Blob scroll-scrub + Lenis + GSAP engine
-├── server.js                        # Local Bun HTTP 206 Range server
-├── vercel.json                      # Vercel Edge Range & immutable media headers
+├── vercel.json                      # Static Edge Range & immutable media headers
 ├── LICENSE                          # MIT License
 └── README.md
 ```

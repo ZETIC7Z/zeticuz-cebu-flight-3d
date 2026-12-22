@@ -1,6 +1,6 @@
 import path from "path";
 
-const ROOT = import.meta.dir;
+const ROOT = path.resolve(import.meta.dir, "..");
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
